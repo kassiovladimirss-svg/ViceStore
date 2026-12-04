@@ -1,0 +1,48 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  --verde-principal: #f01aa8;
+  -ms-grid-row-span: #d41062;
+  --dourado: #dae90b;
+  --fundo-claro: #f7f5f3;
+}
+
+* { box-sizing: border-box; }
+body { font-family: Inter, sans-serif; background: var(--fundo-claro); color: #ffd103; }
+.menu-principal { background: var(--verde-principal); }
+.navbar-brand { letter-spacing: 2px; }
+.navbar-brand span { color: var(--dourado); }
+.banner-principal {
+  min-height: 470px;
+  display: flex;
+  align-items: center;
+  color: #000000;
+  background: linear-gradient(90deg, rgba(182, 5, 102, 0.94), rgba(236, 158, 55, 0.94)),
+    url('https://images.unsplash.com/photo-1511490441681-3d7c6e8b5e5b?w=1800') center/cover;
+}
+.banner-conteudo { padding-top: 65px; padding-bottom: 65px; }
+.texto-destaque { font-size: .75rem; letter-spacing: 3px; font-weight: 700; color: #b28a32; }
+.banner-principal h1 { font: 800 clamp(3rem, 7vw, 5.7rem)/.98 'Barlow Condensed', sans-serif; letter-spacing: 1px; }
+.banner-principal h1 span { color: var(--dourado); }
+.banner-descricao { max-width: 510px; color: #e1e5df; }
+.titulo-secao { font: 700 2.5rem 'Barlow Condensed', sans-serif; text-transform: uppercase; }
+.filtros-catalogo { min-width: min(100%, 360px); }
+.filtros-catalogo input { flex: 1 1 180px; }
+.filtros-catalogo select { flex: 1 1 150px; }
+.cartao-produto { height: 100%; border: 0; border-radius: 8px; overflow: hidden; box-shadow: 0 5px 20px #17231c0c; transition: .2s; }
+.cartao-produto:hover { transform: translateY(-4px); box-shadow: 0 12px 25px #17231c1a; }
+.imagem-produto { height: 220px; object-fit: cover; background: #ddd; }
+.cartao-produto .card-body { display: flex; flex-direction: column; }
+.cartao-produto .btn { margin-top: auto; }
+.preco-produto { font-weight: 800; font-size: 1.2rem; color: var(--verde-principal); }
+.secao-sobre { background: #e8e9e1; }
+.texto-sobre { max-width: 600px; color: #5e675f; }
+.rodape-loja { background: var(--verde-escuro); color: #cbd1ca; font-size: .85rem; }
+.btn-warning { background: var(--dourado); border-color: var(--dourado); font-weight: 700; }
+.btn-warning:hover { background: #d6a83e; border-color: #d6a83e; }
+.form-control:focus, .form-select:focus { border-color: #a88a45; box-shadow: 0 0 0 .2rem #e8b94f33; }
+@media (max-width: 575px) {
+  .banner-principal { min-height: 410px; }
+  .banner-principal h1 { font-size: 3.2rem; }
+  .filtros-catalogo { width: 100%; }
+}
