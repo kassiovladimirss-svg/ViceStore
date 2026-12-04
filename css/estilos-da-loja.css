@@ -226,3 +226,189 @@ body { font-family: Inter, sans-serif; background: var(--fundo-claro); color: #f
   .filtros-catalogo { width: 100%; }
 
 }
+
+/* SEÇÃO DE CONTATO */
+
+.secao-contato {
+  background: #f7f5f3;
+}
+
+.secao-contato .card {
+  border-radius: 12px;
+  transition: .3s;
+}
+
+.secao-contato .card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px #00000015 !important;
+}
+
+.secao-contato h4 {
+  color: var(--verde-principal);
+}
+
+.secao-contato p {
+  line-height: 1.7;
+}
+/* CARROSSEL PRINCIPAL */
+
+#carrosselViceStore {
+  min-height: 520px;
+}
+
+#carrosselViceStore .carousel-item {
+  min-height: 520px;
+}
+
+#carrosselViceStore .carousel-item.active {
+  display: block;
+}
+
+/* Altura do banner dentro do carrossel */
+#carrosselViceStore .banner-principal {
+  min-height: 520px;
+}
+
+/* Setas de navegação */
+.controle-carrossel {
+  width: 7%;
+  opacity: 0.8;
+}
+
+.controle-carrossel:hover {
+  opacity: 1;
+}
+
+/* Indicadores inferiores */
+.indicadores-vice {
+  bottom: 10px;
+}
+
+.indicadores-vice button {
+  background-color: var(--verde-principal);
+  height: 5px;
+  border-radius: 10px;
+}
+
+/* Espaçamento dos produtos */
+#carrosselViceStore #catalogo {
+  padding-bottom: 65px;
+}
+
+/* Contato */
+.secao-contato {
+  background: #f7f5f3;
+  min-height: 520px;
+}
+
+.secao-contato .card {
+  border-radius: 12px;
+  transition: .3s;
+}
+
+.secao-contato .card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px #00000015 !important;
+}
+
+.secao-contato h4 {
+  color: var(--verde-principal);
+}
+
+/* Ajustes para celular */
+@media (max-width: 575px) {
+  #carrosselViceStore,
+  #carrosselViceStore .carousel-item {
+    min-height: 500px;
+  }
+
+  #carrosselViceStore .banner-principal {
+    min-height: 500px;
+  }
+
+  .controle-carrossel {
+    width: 10%;
+  }
+}
+
+/* APRESENTAÇÃO DA PÁGINA INICIAL */
+
+.inicio-apresentacao {
+  background: #000000;
+}
+
+.inicio-apresentacao .texto-sobre {
+  line-height: 1.8;
+  font-size: 1.05rem;
+}
+
+
+/* DIFERENCIAIS */
+
+.inicio-diferenciais {
+  background: #e77db2;
+}
+
+.diferencial-card {
+  border: none;
+  border-radius: 12px;
+  transition: .3s;
+  box-shadow: 0 5px 20px #0000000d;
+}
+
+.diferencial-card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 12px 25px #00000018;
+}
+
+.diferencial-card h5 {
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.diferencial-card p {
+  color: #666;
+  line-height: 1.6;
+}
+
+.icone-diferencial {
+  font-size: 2.5rem;
+  color: var(--verde-principal);
+  margin-bottom: 15px;
+}
+
+
+/* CHAMADA PARA O CATÁLOGO */
+
+.inicio-chamada {
+  background: #242424;
+  color: #e22995;
+}
+
+.inicio-chamada h2 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 800;
+}
+
+.inicio-chamada p:not(.texto-destaque) {
+  color: #e22995;
+}
+
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 575px) {
+
+  .diferencial-card {
+    padding: 25px !important;
+  }
+
+  .inicio-apresentacao,
+  .inicio-diferenciais,
+  .inicio-chamada {
+    padding-top: 40px !important;
+    padding-bottom: 40px !important;
+  }
+
+}
