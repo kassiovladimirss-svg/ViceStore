@@ -1,5 +1,16 @@
+/* =====================================================
+   1. IMPORTAÇÃO DAS FONTES
+   ===================================================== */
+
+/* Importa as fontes utilizadas no projeto através do Google Fonts. */
 @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap');
 
+
+/* =====================================================
+   2. VARIÁVEIS DE CORES
+   ===================================================== */
+
+/* Define cores que podem ser reutilizadas em diferentes partes do site. */
 :root {
   --verde-principal: #f01aa8;
   -ms-grid-row-span: #d41062;
@@ -7,42 +18,397 @@
   --fundo-claro: #f7f5f3;
 }
 
+
+/* =====================================================
+   3. CONFIGURAÇÕES GERAIS
+   ===================================================== */
+
+/* Aplica o cálculo correto de largura e altura em todos os elementos. */
 * { box-sizing: border-box; }
+
+/* Define a fonte, a cor de fundo e a cor principal dos textos da página. */
 body { font-family: Inter, sans-serif; background: var(--fundo-claro); color: #ffd103; }
+
+
+/* =====================================================
+   4. CABEÇALHO E MENU DE NAVEGAÇÃO
+   ===================================================== */
+
+/* Define a cor de fundo da barra de navegação. */
 .menu-principal { background: var(--verde-principal); }
+
+/* Aumenta o espaçamento entre as letras do nome da loja. */
 .navbar-brand { letter-spacing: 2px; }
+
+/* Destaca a palavra STORE com a cor dourada. */
 .navbar-brand span { color: var(--dourado); }
+
+
+/* =====================================================
+   5. BANNER PRINCIPAL
+   ===================================================== */
+
+/* Configura a área principal de apresentação da loja. */
 .banner-principal {
-  min-height: 470px;
-  display: flex;
-  align-items: center;
-  color: #000000;
+  min-height: 470px; /* Define a altura mínima do banner. */
+  display: flex; /* Permite organizar os elementos com Flexbox. */
+  align-items: center; /* Centraliza o conteúdo verticalmente. */
+  color: #000000; /* Define a cor dos textos do banner. */
+
+  /* Aplica um degradê sobre uma imagem de fundo. */
   background: linear-gradient(90deg, rgba(182, 5, 102, 0.94), rgba(236, 158, 55, 0.94)),
     url('https://images.unsplash.com/photo-1511490441681-3d7c6e8b5e5b?w=1800') center/cover;
 }
-.banner-conteudo { padding-top: 65px; padding-bottom: 65px; }
-.texto-destaque { font-size: .75rem; letter-spacing: 3px; font-weight: 700; color: #b28a32; }
-.banner-principal h1 { font: 800 clamp(3rem, 7vw, 5.7rem)/.98 'Barlow Condensed', sans-serif; letter-spacing: 1px; }
+
+/* Define o espaçamento interno do conteúdo do banner. */
+.banner-conteudo {
+  padding-top: 65px;
+  padding-bottom: 65px;
+}
+
+/* Estiliza os pequenos textos de destaque da página. */
+.texto-destaque {
+  font-size: .75rem;
+  letter-spacing: 3px;
+  font-weight: 700;
+  color: #b28a32;
+}
+
+/* Define o tamanho, o peso e a aparência do título principal. */
+.banner-principal h1 {
+  font: 800 clamp(3rem, 7vw, 5.7rem)/.98 'Barlow Condensed', sans-serif;
+  letter-spacing: 1px;
+}
+
+/* Destaca uma parte do título com a cor dourada. */
 .banner-principal h1 span { color: var(--dourado); }
-.banner-descricao { max-width: 510px; color: #e1e5df; }
-.titulo-secao { font: 700 2.5rem 'Barlow Condensed', sans-serif; text-transform: uppercase; }
+
+/* Limita a largura e define a cor da descrição do banner. */
+.banner-descricao {
+  max-width: 510px;
+  color: #e1e5df;
+}
+
+
+/* =====================================================
+   6. TÍTULOS E SEÇÃO DE PRODUTOS
+   ===================================================== */
+
+/* Define o estilo dos títulos das seções. */
+.titulo-secao {
+  font: 700 2.5rem 'Barlow Condensed', sans-serif;
+  text-transform: uppercase;
+}
+
+/* Define a largura mínima da área de filtros. */
 .filtros-catalogo { min-width: min(100%, 360px); }
+
+/* Permite que o campo de pesquisa ocupe o espaço disponível. */
 .filtros-catalogo input { flex: 1 1 180px; }
+
+/* Define o espaço utilizado pelo seletor de categorias. */
 .filtros-catalogo select { flex: 1 1 150px; }
-.cartao-produto { height: 100%; border: 0; border-radius: 8px; overflow: hidden; box-shadow: 0 5px 20px #17231c0c; transition: .2s; }
-.cartao-produto:hover { transform: translateY(-4px); box-shadow: 0 12px 25px #17231c1a; }
-.imagem-produto { height: 220px; object-fit: cover; background: #ddd; }
-.cartao-produto .card-body { display: flex; flex-direction: column; }
+
+
+/* =====================================================
+   7. CARTÕES DOS PRODUTOS
+   ===================================================== */
+
+/* Define a aparência dos cartões que apresentam os produtos. */
+.cartao-produto {
+  height: 100%;
+  border: 0;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 5px 20px #17231c0c;
+  transition: .2s;
+}
+
+/* Cria um efeito de elevação quando o mouse passa pelo produto. */
+.cartao-produto:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 25px #17231c1a;
+}
+
+/* Define a altura e o ajuste das imagens dos produtos. */
+.imagem-produto {
+  height: 220px;
+  object-fit: cover;
+  background: #ddd;
+}
+
+/* Organiza o conteúdo interno dos cartões em coluna. */
+.cartao-produto .card-body {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Mantém o botão na parte inferior do cartão. */
 .cartao-produto .btn { margin-top: auto; }
-.preco-produto { font-weight: 800; font-size: 1.2rem; color: var(--verde-principal); }
+
+/* Destaca o preço dos produtos. */
+.preco-produto {
+  font-weight: 800;
+  font-size: 1.2rem;
+  color: var(--verde-principal);
+}
+
+
+/* =====================================================
+   8. SEÇÃO SOBRE A LOJA
+   ===================================================== */
+
+/* Define a cor de fundo da seção de apresentação da loja. */
 .secao-sobre { background: #e8e9e1; }
-.texto-sobre { max-width: 600px; color: #5e675f; }
-.rodape-loja { background: var(--verde-escuro); color: #cbd1ca; font-size: .85rem; }
-.btn-warning { background: var(--dourado); border-color: var(--dourado); font-weight: 700; }
-.btn-warning:hover { background: #d6a83e; border-color: #d6a83e; }
-.form-control:focus, .form-select:focus { border-color: #a88a45; box-shadow: 0 0 0 .2rem #e8b94f33; }
+
+/* Controla a largura e a cor do texto de apresentação. */
+.texto-sobre {
+  max-width: 600px;
+  color: #5e675f;
+}
+
+
+/* =====================================================
+   9. RODAPÉ DA PÁGINA
+   ===================================================== */
+
+/* Define o fundo, a cor do texto e o tamanho da fonte do rodapé. */
+.rodape-loja {
+  background: var(--verde-escuro);
+  color: #cbd1ca;
+  font-size: .85rem;
+}
+
+
+/* =====================================================
+   10. BOTÕES
+   ===================================================== */
+
+/* Personaliza os botões que utilizam a classe btn-warning. */
+.btn-warning {
+  background: var(--dourado);
+  border-color: var(--dourado);
+  font-weight: 700;
+}
+
+/* Altera a aparência do botão quando o mouse passa sobre ele. */
+.btn-warning:hover {
+  background: #d6a83e;
+  border-color: #d6a83e;
+}
+
+
+/* =====================================================
+   11. CAMPOS DE PESQUISA E SELEÇÃO
+   ===================================================== */
+
+/* Personaliza os campos quando o usuário clica neles. */
+.form-control:focus, .form-select:focus {
+  border-color: #a88a45;
+  box-shadow: 0 0 0 .2rem #e8b94f33;
+}
+
+
+/* =====================================================
+   12. RESPONSIVIDADE
+   ===================================================== */
+
+/* Aplica ajustes quando o site é acessado em telas de até 575px. */
 @media (max-width: 575px) {
+
+  /* Reduz a altura mínima do banner em celulares. */
   .banner-principal { min-height: 410px; }
+
+  /* Ajusta o tamanho do título principal para telas menores. */
   .banner-principal h1 { font-size: 3.2rem; }
+
+  /* Faz os filtros ocuparem toda a largura disponível. */
   .filtros-catalogo { width: 100%; }
+
+}
+
+/* SEÇÃO DE CONTATO */
+
+.secao-contato {
+  background: #f7f5f3;
+}
+
+.secao-contato .card {
+  border-radius: 12px;
+  transition: .3s;
+}
+
+.secao-contato .card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px #00000015 !important;
+}
+
+.secao-contato h4 {
+  color: var(--verde-principal);
+}
+
+.secao-contato p {
+  line-height: 1.7;
+}
+/* CARROSSEL PRINCIPAL */
+
+#carrosselViceStore {
+  min-height: 520px;
+}
+
+#carrosselViceStore .carousel-item {
+  min-height: 520px;
+}
+
+#carrosselViceStore .carousel-item.active {
+  display: block;
+}
+
+/* Altura do banner dentro do carrossel */
+#carrosselViceStore .banner-principal {
+  min-height: 520px;
+}
+
+/* Setas de navegação */
+.controle-carrossel {
+  width: 7%;
+  opacity: 0.8;
+}
+
+.controle-carrossel:hover {
+  opacity: 1;
+}
+
+/* Indicadores inferiores */
+.indicadores-vice {
+  bottom: 10px;
+}
+
+.indicadores-vice button {
+  background-color: var(--verde-principal);
+  height: 5px;
+  border-radius: 10px;
+}
+
+/* Espaçamento dos produtos */
+#carrosselViceStore #catalogo {
+  padding-bottom: 65px;
+}
+
+/* Contato */
+.secao-contato {
+  background: #f7f5f3;
+  min-height: 520px;
+}
+
+.secao-contato .card {
+  border-radius: 12px;
+  transition: .3s;
+}
+
+.secao-contato .card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px #00000015 !important;
+}
+
+.secao-contato h4 {
+  color: var(--verde-principal);
+}
+
+/* Ajustes para celular */
+@media (max-width: 575px) {
+  #carrosselViceStore,
+  #carrosselViceStore .carousel-item {
+    min-height: 500px;
+  }
+
+  #carrosselViceStore .banner-principal {
+    min-height: 500px;
+  }
+
+  .controle-carrossel {
+    width: 10%;
+  }
+}
+
+/* APRESENTAÇÃO DA PÁGINA INICIAL */
+
+.inicio-apresentacao {
+  background: #000000;
+}
+
+.inicio-apresentacao .texto-sobre {
+  line-height: 1.8;
+  font-size: 1.05rem;
+}
+
+
+/* DIFERENCIAIS */
+
+.inicio-diferenciais {
+  background: #e77db2;
+}
+
+.diferencial-card {
+  border: none;
+  border-radius: 12px;
+  transition: .3s;
+  box-shadow: 0 5px 20px #0000000d;
+}
+
+.diferencial-card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 12px 25px #00000018;
+}
+
+.diferencial-card h5 {
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.diferencial-card p {
+  color: #666;
+  line-height: 1.6;
+}
+
+.icone-diferencial {
+  font-size: 2.5rem;
+  color: var(--verde-principal);
+  margin-bottom: 15px;
+}
+
+
+/* CHAMADA PARA O CATÁLOGO */
+
+.inicio-chamada {
+  background: #242424;
+  color: #e22995;
+}
+
+.inicio-chamada h2 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 800;
+}
+
+.inicio-chamada p:not(.texto-destaque) {
+  color: #e22995;
+}
+
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 575px) {
+
+  .diferencial-card {
+    padding: 25px !important;
+  }
+
+  .inicio-apresentacao,
+  .inicio-diferenciais,
+  .inicio-chamada {
+    padding-top: 40px !important;
+    padding-bottom: 40px !important;
+  }
+
 }
