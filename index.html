@@ -53,6 +53,14 @@
             </button>
           </li>
 
+          <li class="nav-item">
+            <button class="btn btn-warning" id="botaoConta"
+              data-bs-toggle="modal"
+              data-bs-target="#modalLogin">
+              Entrar / Criar conta
+            </button>
+          </li>
+
         </ul>
       </div>
     </div>
@@ -419,19 +427,11 @@
     <div class="container d-flex flex-wrap justify-content-between gap-2">
       <span>© 2026 Vice Store</span>
       <span>Miami, Florida - Estados Unidos</span>
-      <span>Projeto demonstrativo • Sem cobrança real</span>
+      <span>Projeto demonstrativo • Integrado com API REST</span>
     </div>
 
   </footer>
 
-<!-- BOTÃO DE LOGIN -->
-<li class="nav-item">
-  <button class="btn btn-warning" id="botaoConta"
-    data-bs-toggle="modal"
-    data-bs-target="#modalLogin">
-    Entrar / Criar conta
-  </button>
-</li>
 
   <!-- CARRINHO -->
   <div class="offcanvas offcanvas-end"
@@ -583,50 +583,6 @@
   </div>
 
 
-  <!-- SCRIPTS -->
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-
-  <script src="js/dados-dos-produtos.js"></script>
-  <script src="js/funcoes-do-carrinho.js"></script>
-  <script src="js/funcionamento-da-loja.js"></script>
-
-  <!-- NAVEGAÇÃO DO CARROSSEL -->
-  <script>
-    function irParaSlide(numero) {
-      const carrossel = document.getElementById("carrosselViceStore");
-      const instancia = bootstrap.Carousel.getOrCreateInstance(carrossel, {
-        interval: false
-      });
-
-      instancia.to(numero);
-    }
-
-    // Permite usar os links do menu para navegar entre as páginas.
-    document.querySelectorAll('.navbar a[href^="#"]').forEach(link => {
-      link.addEventListener("click", function (evento) {
-        const destino = this.getAttribute("href");
-
-        const slides = {
-          "#inicio": 0,
-          "#catalogo": 1,
-          "#contato": 2
-        };
-
-        if (destino in slides) {
-          evento.preventDefault();
-          irParaSlide(slides[destino]);
-
-          const menu = document.getElementById("menuNavegacao");
-          const menuAberto = bootstrap.Collapse.getInstance(menu);
-
-          if (menuAberto) {
-            menuAberto.hide();
-          }
-        }
-      });
-    });
-  </script>
-
 <!-- MODAL DE LOGIN -->
 <div class="modal fade" id="modalLogin" tabindex="-1">
   <div class="modal-dialog modal-dialog-centered">
@@ -733,6 +689,52 @@
     </div>
   </div>
 </div>
+
+
+  <!-- SCRIPTS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script src="js/dados-dos-produtos.js"></script>
+  <script src="js/funcoes-do-carrinho.js"></script>
+  <script src="js/funcionamento-da-loja.js"></script>
+  <script src="js/login.js"></script>
+
+  <!-- NAVEGAÇÃO DO CARROSSEL -->
+  <script>
+    function irParaSlide(numero) {
+      const carrossel = document.getElementById("carrosselViceStore");
+      const instancia = bootstrap.Carousel.getOrCreateInstance(carrossel, {
+        interval: false
+      });
+
+      instancia.to(numero);
+    }
+
+    // Permite usar os links do menu para navegar entre as páginas.
+    document.querySelectorAll('.navbar a[href^="#"]').forEach(link => {
+      link.addEventListener("click", function (evento) {
+        const destino = this.getAttribute("href");
+
+        const slides = {
+          "#inicio": 0,
+          "#catalogo": 1,
+          "#contato": 2
+        };
+
+        if (destino in slides) {
+          evento.preventDefault();
+          irParaSlide(slides[destino]);
+
+          const menu = document.getElementById("menuNavegacao");
+          const menuAberto = bootstrap.Collapse.getInstance(menu);
+
+          if (menuAberto) {
+            menuAberto.hide();
+          }
+        }
+      });
+    });
+  </script>
 
 </body>
 </html>
