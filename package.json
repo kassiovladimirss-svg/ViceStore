@@ -1,9 +1,0 @@
-{
-  "name": "vice-store-api",
-  "version": "1.0.0",
-  "description": "API REST demonstrativa da Vice Store sem dependências externas",
-  "main": "servidor.js",
-  "scripts": {
-    "start": "node servidor.js"
-  }
-}
