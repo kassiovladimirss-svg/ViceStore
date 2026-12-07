@@ -1,9 +1,39 @@
 /*
  * ARQUIVO: funcionamento-da-loja.js
  * FINALIDADE: iniciar a vitrine, busca, filtros e finalização demonstrativa.
- * Este projeto não utiliza servidor, Java, banco de dados ou API.
+ * Mantém 100% da raiz original e conecta automaticamente à API REST quando ativa!
  */
 
+const API_BASE_URL = "http://localhost:3000/api";
+window.catalogoAtivo = [...produtosDaLoja];
+window.apiConectada = false;
+
+/* =====================================================
+   0. INTEGRAÇÃO COM A API (COM FALLBACK SEGURO)
+===================================================== */
+
+async function carregarProdutosDaApi() {
+  const aviso = document.getElementById("avisoLoja");
+  try {
+    const resposta = await fetch(`${API_BASE_URL}/produtos`);
+    if (!resposta.ok) throw new Error("API indisponível");
+    const dados = await resposta.json();
+    window.catalogoAtivo = dados;
+    window.apiConectada = true;
+    if (aviso) {
+      aviso.className = "alert alert-success py-2 small";
+      aviso.textContent = "🟢 Conectado à API Vice Store (dados carregados do servidor).";
+    }
+  } catch (erro) {
+    // Fallback automático: mantém o site funcionando normalmente usando dados-dos-produtos.js
+    window.catalogoAtivo = [...produtosDaLoja];
+    window.apiConectada = false;
+    if (aviso) {
+      aviso.className = "alert alert-secondary py-2 small";
+      aviso.textContent = "🟡 Modo Offline: exibindo catálogo local (inicie a pasta /api para usar o servidor).";
+    }
+  }
+}
 
 /* =====================================================
    1. EXIBIÇÃO DOS PRODUTOS NA TELA
@@ -18,7 +48,7 @@ function exibirProdutosNaTela() {
     .getElementById("filtroCategoriaProduto")
     .value;
 
-  const produtosFiltrados = produtosDaLoja.filter(produto => {
+  const produtosFiltrados = window.catalogoAtivo.filter(produto => {
     const correspondeBusca =
       produto.nome.toLowerCase().includes(textoBusca) ||
       produto.descricao.toLowerCase().includes(textoBusca);
@@ -102,7 +132,7 @@ function preencherFiltroDeCategorias() {
 
   const categorias = [
     ...new Set(
-      produtosDaLoja.map(produto => produto.categoria)
+      window.catalogoAtivo.map(produto => produto.categoria)
     )
   ].sort();
 
@@ -121,7 +151,6 @@ function preencherFiltroDeCategorias() {
 ===================================================== */
 
 function abrirFinalizacaoDoPedido() {
-
   if (carrinhoDeCompras.length === 0) {
     alert("Adicione pelo menos um produto ao carrinho.");
     return;
@@ -142,16 +171,15 @@ function abrirFinalizacaoDoPedido() {
 
 
 /* =====================================================
-   4. GERAÇÃO DO RESUMO DO PEDIDO
+   4. GERAÇÃO DO RESUMO DO PEDIDO (ENVIA PARA API SE ATIVA)
 ===================================================== */
 
-function gerarResumoDoPedido(evento) {
+async function gerarResumoDoPedido(evento) {
   evento.preventDefault();
 
   if (carrinhoDeCompras.length === 0) {
     document.getElementById("mensagemErroCheckout").textContent =
       "Seu carrinho está vazio.";
-
     return;
   }
 
@@ -159,18 +187,41 @@ function gerarResumoDoPedido(evento) {
   const email = document.getElementById("emailCliente").value.trim();
   const endereco = document.getElementById("enderecoCliente").value.trim();
 
-  // Verificação dos dados preenchidos
   if (!nome || !email.includes("@") || !endereco) {
     document.getElementById("mensagemErroCheckout").textContent =
       "Confira os dados preenchidos.";
-
     return;
   }
 
-  // Geração do número do pedido
-  const numeroPedido = Date.now().toString().slice(-6);
+  let numeroPedido = Date.now().toString().slice(-6);
+  let statusApiTexto = "Pedido criado apenas nesta demonstração (modo local).";
 
-  // Organização dos produtos selecionados
+  // Tenta registrar o pedido na API REST
+  if (window.apiConectada) {
+    try {
+      const resposta = await fetch(`${API_BASE_URL}/pedidos`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          cliente: { nome, email, endereco },
+          itens: carrinhoDeCompras,
+          total: calcularTotalCarrinho()
+        })
+      });
+
+      if (resposta.ok) {
+        const pedidoCriado = await resposta.json();
+        numeroPedido = pedidoCriado.numeroPedido || numeroPedido;
+        statusApiTexto = "Pedido registrado com sucesso na API Vice Store (salvo em api/banco-dados.json)!";
+        // Atualiza estoque localmente refletindo a resposta da API
+        await carregarProdutosDaApi();
+        exibirProdutosNaTela();
+      }
+    } catch (e) {
+      // Se falhar no meio do caminho, mantém o fluxo original sem quebrar!
+    }
+  }
+
   const itensResumo = carrinhoDeCompras.map(item => `
     <li>
       ${item.nome} — ${item.quantidade} un. —
@@ -178,10 +229,9 @@ function gerarResumoDoPedido(evento) {
     </li>
   `).join("");
 
-  // Exibição do resumo
   document.getElementById("resumoPedidoGerado").innerHTML = `
     <p>
-      <strong>Pedido demonstrativo nº:</strong>
+      <strong>Pedido nº:</strong>
       ${numeroPedido}
     </p>
 
@@ -212,28 +262,21 @@ function gerarResumoDoPedido(evento) {
     </h5>
 
     <div class="alert alert-info mb-0">
-      Pedido criado apenas nesta demonstração.
-      Nenhum dado foi enviado a um servidor e nenhum pagamento foi realizado.
+      ${statusApiTexto}
     </div>
   `;
 
-  // Limpeza do carrinho e dos campos
   carrinhoDeCompras = [];
-
   salvarCarrinhoNoNavegador();
-
   document.getElementById("formularioCheckout").reset();
-
   document.getElementById("mensagemErroCheckout").textContent = "";
 
-  // Fechamento do checkout
   bootstrap.Modal
     .getOrCreateInstance(
       document.getElementById("janelaCheckout")
     )
     .hide();
 
-  // Abertura da confirmação
   bootstrap.Modal
     .getOrCreateInstance(
       document.getElementById("janelaConfirmacao")
@@ -246,40 +289,29 @@ function gerarResumoDoPedido(evento) {
    5. INICIALIZAÇÃO DA LOJA VIRTUAL
 ===================================================== */
 
-function iniciarLojaVirtual() {
+async function iniciarLojaVirtual() {
+  await carregarProdutosDaApi();
 
-  // Carregamento inicial
   preencherFiltroDeCategorias();
-
   exibirProdutosNaTela();
-
   atualizarPainelCarrinho();
 
-  // Campo de pesquisa
   document
     .getElementById("campoBuscaProduto")
     .addEventListener("input", exibirProdutosNaTela);
 
-  // Filtro de categorias
   document
     .getElementById("filtroCategoriaProduto")
     .addEventListener("change", exibirProdutosNaTela);
 
-  // Botão de finalização
   document
     .getElementById("botaoIrParaCheckout")
     .addEventListener("click", abrirFinalizacaoDoPedido);
 
-  // Formulário de checkout
   document
     .getElementById("formularioCheckout")
     .addEventListener("submit", gerarResumoDoPedido);
 }
-
-
-/* =====================================================
-   6. EVENTO DE CARREGAMENTO DA PÁGINA
-===================================================== */
 
 document.addEventListener(
   "DOMContentLoaded",
